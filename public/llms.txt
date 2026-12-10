@@ -1,0 +1,13 @@
+# SPL404 Forge
+
+> SPL404 Forge is a static web app that decodes what is inside any Solana transaction, wallet or mint, then inscribes your own files on-chain with your wallet. There is no backend: the page talks to Solana JSON-RPC directly and decodes every byte in the browser.
+
+Source code is Apache-2.0 licensed. It works on Solana mainnet and devnet. Writing to mainnet spends real SOL and is public and permanent.
+
+## Docs
+
+- [Live app](https://spl404-forge.pages.dev/): inspect a signature, address or explorer link, or inscribe a file
+- [README](https://github.com/nirholas/spl404-forge/blob/main/README.md): what it does, quick start, safety model, FAQ
+- [Inscription protocol](https://github.com/nirholas/spl404-forge/blob/main/docs/protocol.md): memo, chunk and manifest formats, and how to rebuild and verify a file from plain RPC
+- [Architecture](https://github.com/nirholas/spl404-forge/blob/main/docs/architecture.md): core, UI and scene layers
+- [Source](https://github.com/nirholas/spl404-forge)

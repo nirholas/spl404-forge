@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://spl404-forge.pages.dev/sitemap.xml

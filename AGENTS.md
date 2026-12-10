@@ -13,17 +13,19 @@ See what is really inside a Solana transaction, then inscribe your own files on-
 
 ## Repository layout
 
-- `docs/`
-- `public/`
-- `src/`
-- `README.md`
-- `LICENSE`
-- `package.json`
+- `src/core/`: chain reads, the inscription protocol (`protocol.js`), transaction building (`tx.js`), wallet and session handling. No DOM.
+- `src/ui/`: views and components. Renders what core returns and never calls RPC itself.
+- `src/scene/`: the three.js backdrop. Decoration only.
+- `docs/`: the inscription protocol (`protocol.md`) and the architecture (`architecture.md`).
+- `public/`: files copied to the site root as-is: `_headers` (CSP), `robots.txt`, `sitemap.xml`, `llms.txt`, `.well-known/security.txt`.
+- `index.html`: the single page, including title, canonical, Open Graph and JSON-LD tags.
 
 ## Setup
 
+Node 22.12 or newer.
+
 ```bash
-npm install
+npm ci
 ```
 
 ## Commands
@@ -32,9 +34,10 @@ npm install
 |---|---|
 | dev | `npm run dev` |
 | build | `npm run build` |
+| deploy (Cloudflare Pages direct upload) | `npm run build && npx wrangler pages deploy dist --project-name spl404-forge` |
 | test | `npm test` |
 
-Run the test and lint commands above before you consider a change finished. If a command fails on code you did not touch, say so in your report instead of silently skipping it.
+Run the test and build commands above before you consider a change finished. If a command fails on code you did not touch, say so in your report instead of silently skipping it.
 
 ## Conventions
 

@@ -2,6 +2,26 @@
   "name": "spl404-forge",
   "version": "1.0.0",
   "private": true,
+  "description": "Inspect what is inside any Solana transaction and inscribe your own files on-chain with your wallet. Static web app, no backend.",
+  "license": "Apache-2.0",
+  "homepage": "https://spl404-forge.pages.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nirholas/spl404-forge.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nirholas/spl404-forge/issues"
+  },
+  "keywords": [
+    "solana",
+    "transaction-inspector",
+    "inscriptions",
+    "memo-program",
+    "on-chain-storage",
+    "transaction-v1",
+    "wallet-standard",
+    "vite"
+  ],
   "type": "module",
   "scripts": {
     "dev": "vite",

@@ -1,9 +1,6 @@
-# SPL404 Forge
+# SPL404 Forge: inspect Solana transactions and inscribe files on-chain
 
-<!-- three.ws:badges -->
-[![GitHub stars](https://img.shields.io/github/stars/nirholas/spl404-forge?style=flat&logo=github)](https://github.com/nirholas/spl404-forge/stargazers) [![License](https://img.shields.io/github/license/nirholas/spl404-forge?style=flat)](https://github.com/nirholas/spl404-forge/blob/HEAD/LICENSE) [![Last commit](https://img.shields.io/github/last-commit/nirholas/spl404-forge?style=flat)](https://github.com/nirholas/spl404-forge/commits) [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat)](https://github.com/nirholas/spl404-forge/pulls) [![AI agent friendly](https://img.shields.io/badge/AI%20agents-AGENTS.md%20%2B%20llms.txt-6d5dfc?style=flat)](https://github.com/nirholas/spl404-forge/blob/HEAD/AGENTS.md)
-<!-- /three.ws:badges -->
-
+SPL404 Forge is a static web app that decodes what is inside any Solana transaction, wallet or mint, and inscribes your own files on-chain with your wallet. Live at <https://spl404-forge.pages.dev>.
 
 Paste any Solana signature, address, or explorer link and see what is actually inside it: the memos, the data URIs, the images buried in instruction data, the JSON a token really stores. Then put your own bytes there, with your own wallet, in one memo or as a verifiable chunked file.
 
@@ -30,13 +27,17 @@ All transaction reads pass `maxSupportedTransactionVersion: 1`, so v1 transactio
 ## Quick start
 
 ```bash
+git clone https://github.com/nirholas/spl404-forge.git
+cd spl404-forge
 npm ci
 npm run dev     # http://localhost:5173
 npm test        # protocol, payload, and input parsing
 npm run build   # static output in dist/
 ```
 
-Node 20+. No API keys, no accounts, no server.
+Node 22.12 or newer (Vitest 5 requires it; the Vite 7 build alone needs 20.19+). No API keys, no accounts, no server. It is a website, not an npm package (`private` in `package.json`).
+
+To try it without installing anything, open the live site, paste a Solana transaction signature into the inspector and press Reveal.
 
 ## Deploy
 
@@ -68,6 +69,40 @@ Public RPC endpoints are rate limited. For real traffic set `VITE_SOLANA_RPC_URL
 | `docs/` | The [inscription protocol](./docs/protocol.md) and the [architecture](./docs/architecture.md). |
 
 The protocol is deliberately small enough to reimplement without this app: read [docs/protocol.md](./docs/protocol.md) and you can write and rebuild the same files from any client.
+
+## FAQ
+
+### What is SPL404 Forge?
+
+A browser app with two halves. The inspector takes a Solana signature, address or explorer link and shows what is inside it: memos, data URIs, images in instruction data, and where a token's metadata really lives. The forge writes your own text, JSON or file to Solana through the SPL Memo program.
+
+### Is SPL404 a token standard?
+
+No. `spl404` is the prefix of a small inscription format built on the SPL Memo program (see [docs/protocol.md](./docs/protocol.md)). It defines how a file is split into chunk memos plus a manifest. It does not create, mint or transfer tokens.
+
+### How do I see what is inside a Solana transaction?
+
+Paste the signature, an account address or a Solscan-style link into the inspector. It flattens outer and inner instructions, decodes every memo, scans instruction data and program logs for embedded content, and reports the transaction's wire size against its version's limit.
+
+### How are large files stored on Solana?
+
+A payload that fits in one transaction is written as a single memo. A larger one is split into `spl404:c:<fileId>:<index>:<total>:<base64>` chunk memos, followed by a JSON manifest that lists the chunk signatures and the SHA-256 the rebuilt file must produce. The client measures what fits (1,232 bytes for a legacy transaction, 4,096 for v1) and shows the exact transaction count before anything is signed.
+
+### How does it know a rebuilt file is genuine?
+
+The inspector fetches every chunk, rejects chunks whose file id does not match the manifest, concatenates them in order and hashes the result. It renders the file only if the SHA-256 and the length match the manifest.
+
+### Does it cost money, and can I delete what I write?
+
+Writing sends real transactions, so on mainnet it spends real SOL for network fees, and the result is public and permanent: the protocol has no way to remove or edit what you write. Rehearse on devnet first.
+
+### Is it safe to connect a wallet?
+
+Keys never reach the page. It discovers Wallet Standard wallets, your wallet shows and signs every transaction, and nothing is sent without a prompt. On-chain bytes are never inserted as HTML; SVG and HTML are shown as source text only. See the [safety model](#safety-model).
+
+### Which networks and RPC endpoints does it use?
+
+Solana mainnet and devnet. It uses public RPC endpoints by default, which are rate limited. Set `VITE_SOLANA_RPC_URL` and `VITE_SOLANA_DEVNET_RPC_URL` at build time, or add your own endpoint in Settings, which is stored only in your browser.
 
 ## Star History
 

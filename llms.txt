@@ -2,13 +2,14 @@
 
 > See what is really inside a Solana transaction, then inscribe your own files on-chain with your wallet. Transaction v1 ready.
 
-spl404-forge is an open-source repository by nirholas, part of the three.ws ecosystem.
+spl404-forge is an open-source (Apache-2.0) repository by nirholas, part of the three.ws ecosystem. Live app: https://spl404-forge.pages.dev
 
 ## Docs
 
 - [README](https://github.com/nirholas/spl404-forge/blob/HEAD/README.md): install, usage and reference
 - [What it does](https://github.com/nirholas/spl404-forge/blob/HEAD/README.md#what-it-does)
 - [Transaction v1](https://github.com/nirholas/spl404-forge/blob/HEAD/README.md#transaction-v1)
+- [FAQ](https://github.com/nirholas/spl404-forge/blob/HEAD/README.md#faq)
 - [Quick start](https://github.com/nirholas/spl404-forge/blob/HEAD/README.md#quick-start)
 - [Deploy](https://github.com/nirholas/spl404-forge/blob/HEAD/README.md#deploy)
 - [Safety model](https://github.com/nirholas/spl404-forge/blob/HEAD/README.md#safety-model)
